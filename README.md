@@ -1,18 +1,20 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="ploop — open companion for the 2025 Polar Loop" width="860" />
+  <img src="docs/images/banner.png" alt="ploop — open source companion for Polar Loop" width="860" />
 </p>
 
 <p align="center">
+  <a href="https://github.com/skvrahul/ploop/releases/latest"><img src="https://img.shields.io/badge/release-v0.1.1-7DE2B5?labelColor=101618&logo=github" alt="Latest release v0.1.1" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7DE2B5?labelColor=101618" alt="MIT license" /></a>
   <img src="https://img.shields.io/badge/platform-Android-7DE2B5?labelColor=101618" alt="Android" />
-  <img src="https://img.shields.io/badge/data-local--first-7DE2B5?labelColor=101618" alt="Local-first" />
-  <img src="https://img.shields.io/badge/subscription-none-7DE2B5?labelColor=101618" alt="No subscription" />
+  <img src="https://img.shields.io/badge/data-you%20own%20it-7DE2B5?labelColor=101618" alt="You own the data" />
+  <img src="https://img.shields.io/badge/subscriptions-never-7DE2B5?labelColor=101618" alt="No subscriptions ever" />
   <img src="https://img.shields.io/badge/AI-optional-7DE2B5?labelColor=101618" alt="Optional AI" />
 </p>
 
 <p align="center">
-  <b>Know how you're doing. Understand why. Make a better next decision.</b><br />
-  An open-source, local-first companion for the 2025 screenless Polar Loop.
+  <b>Open source companion for Polar Loop.</b><br />
+  You own the data. No subscriptions. Ever.<br />
+  Know how you're doing. Understand why. Make a better next decision.
 </p>
 
 <p align="center">
@@ -27,7 +29,7 @@
 > **This is a vibe-coded app.** The code was written with AI assistance and is provided as-is, with **no guarantees and no warranties**. It is not a medical device, not affiliated with Polar, and not a substitute for Polar Flow.
 
 > [!IMPORTANT]
-> Hardware support has been **tested only on the author's Polar Loop**. Other phones, firmware versions, and Loop revisions are untested. **Your mileage may vary.**
+> Hardware support has been **tested only on the author's Polar Loop Gen 2**, the 2025 screenless Polar Loop. Other phones, firmware versions, and Loop revisions are untested. **Your mileage may vary.**
 
 ---
 
