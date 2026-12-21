@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="665dp"
+    android:height="252dp"
+    android:viewportWidth="665"
+    android:viewportHeight="252">
+    <group
+        android:translateX="12"
+        android:translateY="12">
+        <path
+            android:fillColor="#7DE2B5"
+            android:pathData="M68 62 C75 26 105 0 146 0 L160 0 C201 0 228 29 228 68 C228 117 197 150 152 150 L129 150 C118 190 91 212 54 212 L34 212 C33 222 27 228 17 228 C7 228 0 221 0 210 L0 148 C0 102 34 71 82 71 L102 71 C123 71 139 80 144 96 C147 104 142 107 134 107 L82 105 C51 105 34 123 34 151 L34 180 L50 180 C79 180 97 160 97 132 L97 119 L151 119 C179 119 197 99 197 68 C197 45 182 31 158 31 L145 31 C118 31 102 43 93 62 Z" />
+        <group
+            android:translateX="250"
+            android:translateY="35.5">
+            <path
+                android:fillColor="#F1F5F4"
+                android:fillType="evenOdd"
+                android:pathData="M0 75.5 A43.5 43.5 0 1 1 21 112.74 L21 141.5 A10.5 10.5 0 0 1 0 141.5 Z M21 75.5 A22.5 22.5 0 1 0 66 75.5 A22.5 22.5 0 1 0 21 75.5 Z" />
+            <path
+                android:fillColor="#F1F5F4"
+                android:fillType="evenOdd"
+                android:pathData="M94 10.5 A10.5 10.5 0 0 1 115 10.5 V107.5 A10.5 10.5 0 0 1 94 107.5 Z" />
+            <group android:translateX="122">
+                <path
+                    android:fillColor="#F1F5F4"
+                    android:fillType="evenOdd"
+                    android:pathData="M0 75.5 A43.5 43.5 0 1 1 87 75.5 A43.5 43.5 0 1 1 0 75.5 Z M21 75.5 A22.5 22.5 0 1 0 66 75.5 A22.5 22.5 0 1 0 21 75.5 Z" />
+            </group>
+            <group android:translateX="213">
+                <path
+                    android:fillColor="#F1F5F4"
+                    android:fillType="evenOdd"
+                    android:pathData="M0 75.5 A43.5 43.5 0 1 1 87 75.5 A43.5 43.5 0 1 1 0 75.5 Z M21 75.5 A22.5 22.5 0 1 0 66 75.5 A22.5 22.5 0 1 0 21 75.5 Z" />
+            </group>
+            <group android:translateX="304">
+                <path
+                    android:fillColor="#F1F5F4"
+                    android:fillType="evenOdd"
+                    android:pathData="M0 75.5 A43.5 43.5 0 1 1 21 112.74 L21 141.5 A10.5 10.5 0 0 1 0 141.5 Z M21 75.5 A22.5 22.5 0 1 0 66 75.5 A22.5 22.5 0 1 0 21 75.5 Z" />
+            </group>
+        </group>
+    </group>
+</vector>

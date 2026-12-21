@@ -1,0 +1,74 @@
+CREATE TABLE raw_record (
+    source TEXT NOT NULL,
+    data_type TEXT NOT NULL,
+    source_record_id TEXT NOT NULL,
+    recorded_on TEXT NOT NULL,
+    payload TEXT NOT NULL,
+    ingested_at TEXT NOT NULL,
+    PRIMARY KEY (source, data_type, source_record_id)
+);
+
+CREATE TABLE journal_entry (
+    id TEXT NOT NULL PRIMARY KEY,
+    day TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    entry_value TEXT,
+    note TEXT,
+    created_at TEXT NOT NULL,
+    deleted_at TEXT
+);
+
+CREATE TABLE profile (
+    id INTEGER NOT NULL PRIMARY KEY,
+    display_name TEXT NOT NULL,
+    sleep_goal_minutes INTEGER,
+    sex TEXT NOT NULL,
+    max_hr INTEGER,
+    resting_hr INTEGER,
+    theme TEXT NOT NULL
+);
+
+upsertProfile:
+INSERT OR REPLACE INTO profile(id, display_name, sleep_goal_minutes, sex, max_hr, resting_hr, theme)
+VALUES (1, ?, ?, ?, ?, ?, ?);
+
+selectProfile:
+SELECT display_name, sleep_goal_minutes, sex, max_hr, resting_hr, theme
+FROM profile
+WHERE id = 1;
+
+upsertRecord:
+INSERT OR REPLACE INTO raw_record(source, data_type, source_record_id, recorded_on, payload, ingested_at)
+VALUES (?, ?, ?, ?, ?, ?);
+
+allRecords:
+SELECT source, data_type, source_record_id, recorded_on, payload, ingested_at
+FROM raw_record
+ORDER BY recorded_on, data_type;
+
+deleteBySource:
+DELETE FROM raw_record WHERE source = ?;
+
+deleteAllRecords:
+DELETE FROM raw_record;
+
+insertJournal:
+INSERT INTO journal_entry(id, day, kind, entry_value, note, created_at, deleted_at)
+VALUES (?, ?, ?, ?, ?, ?, NULL);
+
+activeJournal:
+SELECT id, day, kind, entry_value, note, created_at
+FROM journal_entry
+WHERE deleted_at IS NULL
+ORDER BY created_at;
+
+journalFor:
+SELECT id, day, kind, entry_value, note, created_at
+FROM journal_entry
+WHERE day = ? AND kind = ? AND deleted_at IS NULL;
+
+softDeleteJournal:
+UPDATE journal_entry SET deleted_at = ? WHERE id = ?;
+
+deleteAllJournal:
+DELETE FROM journal_entry;

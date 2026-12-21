@@ -1,0 +1,35 @@
+# Build
+.gradle/
+build/
+.kotlin/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local machine
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Secrets and personal data
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+google-services.json
+GoogleService-Info.plist
+
+# Agent / editor tooling — keep local, never publish
+.cursor/
+.grok/
+AGENTS.md
+SKILL.md
+
+# Scratch and personal lab notes
+*.log
+*.pdf
+/tmp/

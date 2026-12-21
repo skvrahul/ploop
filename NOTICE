@@ -1,0 +1,12 @@
+ploop
+Copyright (c) 2026 ploop contributors
+
+This product includes software developed for talking to Polar devices.
+Bluetooth sync uses Polar Electro Oy's Polar BLE SDK, which is licensed
+separately under the Polar SDK Limited License Agreement:
+
+  https://github.com/polarofficial/polar-ble-sdk/blob/master/Polar_SDK_License.txt
+
+Polar and Polar Loop are trademarks of Polar Electro Oy.
+ploop is an independent project. It is not affiliated with, endorsed by,
+or sponsored by Polar Electro.

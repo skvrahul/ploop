@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Ploop" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#101618</item>
+        <item name="android:navigationBarColor">#101618</item>
+        <item name="android:windowBackground">#101618</item>
+        <item name="android:windowSplashScreenBackground">#101618</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_ploop_splash</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#101618</item>
+    </style>
+</resources>
