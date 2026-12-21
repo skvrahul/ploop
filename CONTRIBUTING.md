@@ -28,6 +28,8 @@ JDK 21 and Android SDK 35.
 
 The debug APK lands at `androidApp/build/outputs/apk/debug/androidApp-debug.apk`.
 
+Tagged releases are built by GitHub Actions. Push a `vMAJOR.MINOR.PATCH` tag to publish an APK.
+
 ## Design
 
 Product and UI work should follow `DESIGN_GUIDELINES.md`. Insight copy stays evidence-backed. Scores need units, dates, and a way to see how they were calculated.

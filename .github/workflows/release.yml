@@ -1,0 +1,99 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Resolve version from tag
+        id: version
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tag must look like vMAJOR.MINOR.PATCH, got: $tag" >&2
+            exit 1
+          fi
+          IFS=. read -r major minor patch <<< "$version"
+          version_code=$((major * 10000 + minor * 100 + patch))
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare signing
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PLOOP_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.PLOOP_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PLOOP_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PLOOP_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${KEYSTORE_BASE64}" ]; then
+            if [ -z "${KEYSTORE_PASSWORD}" ] || [ -z "${KEY_ALIAS}" ] || [ -z "${KEY_PASSWORD}" ]; then
+              echo "Release keystore secret is set, but password/alias secrets are missing." >&2
+              exit 1
+            fi
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/ploop-release.jks"
+            echo "PLOOP_KEYSTORE_FILE=$RUNNER_TEMP/ploop-release.jks" >> "$GITHUB_ENV"
+            echo "PLOOP_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "PLOOP_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "PLOOP_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "mode=release" >> "$GITHUB_OUTPUT"
+          else
+            echo "No release keystore secrets found. Signing with the debug key so the APK can be sideloaded." >&2
+            echo "mode=debug" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Test and assemble release APK
+        run: |
+          ./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleRelease \
+            -Pploop.versionName="${{ steps.version.outputs.version }}" \
+            -Pploop.versionCode="${{ steps.version.outputs.version_code }}"
+
+      - name: Package artifacts
+        id: package
+        run: |
+          set -euo pipefail
+          apk="ploop-${{ steps.version.outputs.tag }}.apk"
+          cp androidApp/build/outputs/apk/release/androidApp-release.apk "$apk"
+          sha256sum "$apk" > "$apk.sha256"
+          echo "apk=$apk" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: ploop ${{ steps.version.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            ${{ steps.package.outputs.apk }}
+            ${{ steps.package.outputs.apk }}.sha256
+          body: |
+            Sideload `${{ steps.package.outputs.apk }}` on Android 13 or newer.
+
+            This is a vibe-coded build, provided as-is with no warranty. It is not a medical device.
+
+            Signing: ${{ steps.signing.outputs.mode == 'release' && 'release keystore' || 'debug key (set PLOOP_KEYSTORE_* secrets for a durable release key)' }}
+
+            Verify:
+            ```
+            sha256sum -c ${{ steps.package.outputs.apk }}.sha256
+            ```

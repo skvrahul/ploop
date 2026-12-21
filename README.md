@@ -104,6 +104,26 @@ Sync reads sleep, Nightly Recharge, steps, activity, heart rate, and sessions th
 
 This is the 2025 screenless Polar Loop that current SDK docs call Loop Gen 2. The older Polar Loop 2 is a different device.
 
+## Releases
+
+Pushing a tag named `vMAJOR.MINOR.PATCH` builds a release APK and publishes it on GitHub Releases.
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The workflow runs unit tests, stamps the tag into `versionName`, and attaches `ploop-v0.1.0.apk` plus a SHA-256 checksum.
+
+Until these repository secrets exist, the APK is signed with the debug key so it can still be sideloaded:
+
+- `PLOOP_KEYSTORE_BASE64`
+- `PLOOP_KEYSTORE_PASSWORD`
+- `PLOOP_KEY_ALIAS`
+- `PLOOP_KEY_PASSWORD`
+
+A debug-signed APK cannot later update in place over a release-signed build. Add the secrets before the first public install if you want upgrades to keep working.
+
 ---
 
 ## Data

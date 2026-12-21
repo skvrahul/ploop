@@ -5,6 +5,10 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+val ploopVersionName = (findProperty("ploop.versionName") as String?) ?: "0.1.0"
+val ploopVersionCode = (findProperty("ploop.versionCode") as String?)?.toIntOrNull() ?: 1
+val releaseStoreFile = System.getenv("PLOOP_KEYSTORE_FILE")?.takeIf { it.isNotBlank() }
+
 android {
     namespace = "app.ploop"
     compileSdk = 35
@@ -12,12 +16,27 @@ android {
         applicationId = "app.ploop"
         minSdk = 33
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = ploopVersionCode
+        versionName = ploopVersionName
+    }
+    signingConfigs {
+        create("release") {
+            if (releaseStoreFile != null) {
+                storeFile = file(releaseStoreFile)
+                storePassword = System.getenv("PLOOP_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PLOOP_KEY_ALIAS")
+                keyPassword = System.getenv("PLOOP_KEY_PASSWORD")
+            }
+        }
     }
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = if (releaseStoreFile != null) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
     compileOptions {
